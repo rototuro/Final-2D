@@ -1,15 +1,17 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class KickAttack : MonoBehaviour
 {
-    [SerializeField] public float _lifetime = 0.1f;
-    [SerializeField] private Vector3 _kickAmount = Vector3.up;
+    [FormerlySerializedAs("_lifetime")] [SerializeField] private float _hitboxLifetime = 0.1f;
+    [SerializeField] private float power = 1f;
+    [SerializeField] private bool isLeftKick;
     private float _uptime;
     
     private void OnEnable()
     {
-        _uptime = _lifetime;
+        _uptime = _hitboxLifetime;
     }
     
     private void Update()
@@ -25,7 +27,8 @@ public class KickAttack : MonoBehaviour
     {
         if(other.gameObject.TryGetComponent<Kickable>(out Kickable kickable))
         {
-            kickable.Kick(_kickAmount);
+            Vector3 force = new Vector3((isLeftKick ? -1 : 1) * power, power, 0);
+            kickable.Kick(force);
         }
     }
 }
